@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoEnhance Pro - AI-Powered Video Quality Enhancement</title>
+    <meta name="description" content="Enhance your video quality with AI-powered upscaling, noise reduction, and color correction">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="fas fa-video nav-icon"></i>
+                <span class="nav-title">VideoEnhance Pro</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Enhance Your Videos with
+                    <span class="gradient-text">AI-Powered Technology</span>
+                </h1>
+                <p class="hero-description">
+                    Transform low-quality videos into stunning high-definition content with our advanced AI algorithms. 
+                    Upscale resolution, reduce noise, and enhance colors in seconds.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="scrollToUpload()">
+                        <i class="fas fa-upload"></i>
+                        Start Enhancing
+                    </button>
+                    <button class="btn btn-secondary btn-large">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="video-preview">
+                    <div class="video-comparison">
+                        <div class="video-side before">
+                            <span class="video-label">Before</span>
+                            <div class="video-placeholder">
+                                <i class="fas fa-video"></i>
+                                <span>Low Quality</span>
+                            </div>
+                        </div>
+                        <div class="enhancement-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="video-side after">
+                            <span class="video-label">After</span>
+                            <div class="video-placeholder enhanced">
+                                <i class="fas fa-video"></i>
+                                <span>Enhanced HD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upload Your Video</h2>
+                <p class="section-description">Drag and drop your video file or click to browse</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 class="upload-title">Drop your video here</h3>
+                        <p class="upload-text">or <span class="upload-browse">browse files</span></p>
+                        <input type="file" id="video-input" accept="video/*" hidden>
+                        <div class="upload-formats">
+                            <span>Supported formats: MP4, AVI, MOV, MKV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-preview-section" id="video-preview-section" style="display: none;">
+                    <div class="video-info">
+                        <div class="video-thumbnail">
+                            <video id="preview-video" controls></video>
+                        </div>
+                        <div class="video-details">
+                            <h4 id="video-name"></h4>
+                            <div class="video-stats">
+                                <span id="video-size"></span>
+                                <span id="video-duration"></span>
+                                <span id="video-resolution"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="enhancement-options" id="enhancement-options" style="display: none;">
+                    <h3>Enhancement Options</h3>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-header">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <h4>Upscale Resolution</h4>
+                            </div>
+                            <p>Increase video resolution up to 4K using AI</p>
+                            <select class="option-select" id="upscale-option">
+                                <option value="none">No upscaling</option>
+                                <option value="2x">2x (Double resolution)</option>
+                                <option value="4x">4x (Quadruple resolution)</option>
+                            </select>
+                        </div>
+
+                        <div class="option-card">
+                            <div class="option-header">
+                                <i class="fas fa-magic"></i>
+                                <h4>Noise Reduction</h4>
+                            </div>
+                            <p>Remove grain and artifacts for cleaner video</p>
+                            <select class="option-select" id="noise-option">
+                                <option value="none">No noise reduction</option>
+                                <option value="light">Light reduction</option>
+                                <option value="medium">Medium reduction</option>
+                                <option value="strong">Strong reduction</option>
+                            </select>
+                        </div>
+
+                        <div class="option-card">
+                            <div class="option-header">
+                                <i class="fas fa-palette"></i>
+                                <h4>Color Enhancement</h4>
+                            </div>
+                            <p>Improve colors, contrast, and brightness</p>
+                            <select class="option-select" id="color-option">
+                                <option value="none">No enhancement</option>
+                                <option value="auto">Auto enhance</option>
+                                <option value="vivid">Vivid colors</option>
+                                <option value="natural">Natural tones</option>
+                            </select>
+                        </div>
+
+                        <div class="option-card">
+                            <div class="option-header">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <h4>Frame Rate</h4>
+                            </div>
+                            <p>Interpolate frames for smoother motion</p>
+                            <select class="option-select" id="framerate-option">
+                                <option value="original">Keep original</option>
+                                <option value="30fps">30 FPS</option>
+                                <option value="60fps">60 FPS</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="processing-controls">
+                        <button class="btn btn-primary btn-large" id="start-processing">
+                            <i class="fas fa-play"></i>
+                            Start Enhancement
+                        </button>
+                        <button class="btn btn-secondary" id="reset-upload">
+                            <i class="fas fa-redo"></i>
+                            Upload Different Video
+                        </button>
+                    </div>
+                </div>
+
+                <div class="processing-section" id="processing-section" style="display: none;">
+                    <div class="processing-content">
+                        <div class="processing-animation">
+                            <div class="processing-spinner"></div>
+                        </div>
+                        <h3>Enhancing Your Video</h3>
+                        <p class="processing-status" id="processing-status">Initializing AI enhancement...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progress-percent">0%</span>
+                            <span id="processing-time">Estimated time: --</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-section" id="result-section" style="display: none;">
+                    <div class="result-content">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <h3>Enhancement Complete!</h3>
+                            <p>Your video has been successfully enhanced</p>
+                        </div>
+                        
+                        <div class="result-comparison">
+                            <div class="comparison-side">
+                                <h4>Original</h4>
+                                <video id="original-video" controls></video>
+                                <div class="video-info-small">
+                                    <span id="original-size"></span>
+                                    <span id="original-quality"></span>
+                                </div>
+                            </div>
+                            <div class="comparison-side">
+                                <h4>Enhanced</h4>
+                                <video id="enhanced-video" controls></video>
+                                <div class="video-info-small">
+                                    <span id="enhanced-size"></span>
+                                    <span id="enhanced-quality"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-primary btn-large" id="download-video">
+                                <i class="fas fa-download"></i>
+                                Download Enhanced Video
+                            </button>
+                            <button class="btn btn-secondary" id="enhance-another">
+                                <i class="fas fa-plus"></i>
+                                Enhance Another Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful Enhancement Features</h2>
+                <p class="section-description">Advanced AI algorithms for professional video enhancement</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>AI Upscaling</h3>
+                    <p>Increase resolution up to 4K with our proprietary AI algorithms that preserve detail and sharpness.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Noise Reduction</h3>
+                    <p>Remove grain, artifacts, and unwanted noise while maintaining video quality and natural appearance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Color Enhancement</h3>
+                    <p>Automatically adjust colors, contrast, and brightness for more vibrant and professional-looking videos.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Frame Interpolation</h3>
+                    <p>Create smooth motion by intelligently generating intermediate frames for higher frame rates.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Processing</h3>
+                    <p>GPU-accelerated processing ensures quick turnaround times without compromising quality.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your videos are processed securely and deleted after enhancement. We never store your content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-brand">
+                        <i class="fas fa-video nav-icon"></i>
+                        <span class="nav-title">VideoEnhance Pro</span>
+                    </div>
+                    <p>Professional AI-powered video enhancement for creators and businesses.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#api">API</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="#help">Help Center</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#tutorials">Tutorials</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#about">About</a>
+                        <a href="#privacy">Privacy</a>
+                        <a href="#terms">Terms</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 VideoEnhance Pro. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
